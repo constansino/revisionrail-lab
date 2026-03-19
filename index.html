@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RevisionRail Lab</title>
+    <meta
+      name="description"
+      content="Turn unlimited revision pressure into a paid revision window with pricing, caps, and a client-ready note."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Prata&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="panel hero-main">
+          <p class="eyebrow">Paid revision packaging</p>
+          <h1>RevisionRail Lab</h1>
+          <p class="lede">
+            Convert endless change requests into a paid revision window with a
+            fixed number of rounds, delivery pacing, and a clear overage rule.
+          </p>
+        </section>
+
+        <aside class="panel wallet-panel">
+          <p class="eyebrow">Wallet for approved revision work</p>
+          <p class="wallet">0xB3e9568A9cbB624403743340358c85CCce130893</p>
+          <p class="wallet-note">
+            Add this wallet to your revision invoice or approval note once the
+            client accepts the paid revision window.
+          </p>
+        </aside>
+      </header>
+
+      <main class="workspace">
+        <section class="panel input-panel">
+          <div class="section-head">
+            <p class="eyebrow">Revision setup</p>
+            <h2>Price the revision window</h2>
+          </div>
+
+          <form id="revision-form">
+            <label>
+              <span>Client or project</span>
+              <input id="clientName" type="text" maxlength="80" placeholder="Northline Studio" />
+            </label>
+
+            <label>
+              <span>What they want changed</span>
+              <textarea
+                id="changeSummary"
+                rows="4"
+                maxlength="320"
+                placeholder="Homepage structure edits, CTA copy changes, mobile layout tweaks, and another review round from a second stakeholder."
+              ></textarea>
+            </label>
+
+            <div class="grid two-up">
+              <label>
+                <span>Estimated revision hours</span>
+                <input id="hours" type="number" min="1" step="1" value="8" />
+              </label>
+
+              <label>
+                <span>Current project value (USD)</span>
+                <input id="projectValue" type="number" min="0" step="100" value="4500" />
+              </label>
+            </div>
+
+            <div class="grid three-up">
+              <label>
+                <span>Revision intensity</span>
+                <select id="intensity">
+                  <option value="1">Focused tweaks</option>
+                  <option value="1.16">Meaningful content and layout changes</option>
+                  <option value="1.3">Heavy rework</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Stakeholder load</span>
+                <select id="stakeholders">
+                  <option value="1">One approver</option>
+                  <option value="1.12">Two reviewers</option>
+                  <option value="1.24">Multiple reviewers</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Speed expectation</span>
+                <select id="speed">
+                  <option value="1">Normal turnaround</option>
+                  <option value="1.15">This week</option>
+                  <option value="1.28">Rush in 48 hours</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="option-box">
+              <legend>Margin protectors</legend>
+              <label class="check">
+                <input id="includeCopy" type="checkbox" checked />
+                <span>Include one copy-polish pass</span>
+              </label>
+              <label class="check">
+                <input id="includeQa" type="checkbox" checked />
+                <span>Include one QA review before handoff</span>
+              </label>
+              <label class="check">
+                <input id="includeExtraStakeholder" type="checkbox" />
+                <span>Reserve room for one extra stakeholder response</span>
+              </label>
+            </fieldset>
+
+            <button class="primary-button" type="submit">Build revision offer</button>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="section-head">
+            <p class="eyebrow">Commercial output</p>
+            <h2>Fee, rounds, and client note</h2>
+          </div>
+
+          <div class="stats">
+            <article class="stat-card">
+              <p class="stat-label">Revision fee</p>
+              <p class="stat-value" id="feeValue">$0</p>
+              <p class="stat-note" id="feeNote">Built from time, rework depth, stakeholder load, and speed.</p>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-label">Included rounds</p>
+              <p class="stat-value" id="roundsValue">2 rounds</p>
+              <p class="stat-note" id="roundsNote">Keep rounds explicit so feedback does not sprawl.</p>
+            </article>
+
+            <article class="stat-card">
+              <p class="stat-label">Overage posture</p>
+              <p class="stat-value" id="overageValue">New quote after cap</p>
+              <p class="stat-note" id="overageNote">Do not let extra revisions blur into free work.</p>
+            </article>
+          </div>
+
+          <div class="insight-grid">
+            <article class="list-card">
+              <h3>Included in the window</h3>
+              <ul id="includeList"></ul>
+            </article>
+
+            <article class="list-card">
+              <h3>Boundary clauses</h3>
+              <ul id="clauseList"></ul>
+            </article>
+          </div>
+
+          <article class="summary-card">
+            <div class="summary-head">
+              <div>
+                <p class="eyebrow">Copy block</p>
+                <h3>Client-ready revision note</h3>
+              </div>
+              <button class="ghost-button" id="copyButton" type="button">Copy note</button>
+            </div>
+            <textarea id="summaryOutput" rows="12" readonly></textarea>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
